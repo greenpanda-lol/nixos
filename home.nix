@@ -7,6 +7,7 @@
 
     imports = [
         inputs.plasma-manager.homeModules.plasma-manager
+        inputs.noctalia.nixosModules.default
         ./home/plasma.nix
         ./home/vscode.nix
         ./home/kitty.nix
@@ -34,6 +35,12 @@
     programs.home-manager.enable = true;
     programs.starship.enable = true;
     programs.fastfetch.enable = true;
+    programs.noctalia = {
+        enable = true;
+
+        # Enables NetworkManager, Bluetooth, UPower, and a power profile service.
+        recommendedServices.enable = true;
+    };
 
     xdg.configFile."fastfetch/config.jsonc".source = ./theme/fastfetch.jsonc;
 

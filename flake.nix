@@ -9,6 +9,11 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
+        noctalia = {
+            url = "github:noctalia-dev/noctalia";
+            inputs.nixpkgs.follows = "nixpkgs";
+        }
+
         plasma-manager = {
             url = "github:nix-community/plasma-manager";
             inputs.nixpkgs.follows = "nixpkgs";
@@ -20,6 +25,11 @@
         };
 
         gruvbox-wallpapers.url = "github:AngelJumbo/gruvbox-wallpapers";
+    };
+
+    inputs.noctalia-plugins = {
+        url = "github:noctalia-dev/official-plugins";
+        flake = false;
     };
 
     outputs = { self, nixpkgs, home-manager, plasma-manager, ... }@inputs: {
